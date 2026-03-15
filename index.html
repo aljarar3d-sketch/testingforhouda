@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annabi XR Solutions</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    
+    <style>
+        body {
+            margin: 0;
+            background-color: #121212;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: sans-serif;
+        }
+
+        model-viewer {
+            width: 90%;
+            max-width: 800px;
+            height: 600px;
+            background-color: #1e1e1e;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        /* THE FIX: We target the specific slot and force it open */
+        #ar-button {
+            background-color: #ff4757;
+            color: white;
+            border-radius: 8px;
+            border: none;
+            padding: 15px 30px;
+            font-weight: bold;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: pointer;
+            z-index: 999;
+            display: flex !important; /* FORCES VISIBILITY ON LAPTOPS */
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        /* Ensure the component doesn't hide it automatically */
+        model-viewer:not(.ar-ready) #ar-button {
+            display: flex !important;
+            visibility: visible !important;
+        }
+    </style>
+</head>
+<body>
+
+    <h2 style="color:white; margin-bottom:20px;">Annabi's AR Donut Demo</h2>
+
+    <model-viewer 
+        src="donut.glb" 
+        ios-src="AR-Code.usdz" 
+        ar 
+        ar-modes="webxr scene-viewer quick-look" 
+        camera-controls 
+        auto-rotate>
+
+        <button slot="ar-button" id="ar-button">
+            🍩 VIEW IN YOUR SPACE
+        </button>
+
+    </model-viewer>
+
+    <p style="color:#666; margin-top:20px;">Button visible for testing. AR mode requires a phone.</p>
+
+</body>
+</html>
